@@ -5,10 +5,10 @@ const products = [
   { name: "Bộ bàn ghế", category: "living", image: "thumbnails/BỘ BÀN GHẾ.png", file: "datanoithat/BỘ BÀN GHẾ.skp" },
   { name: "Kệ tivi", category: "living", image: "thumbnails/KỆ TIVI.png", file: "datanoithat/KỆ TIVI.skp" },
   { name: "Tivi", category: "living", image: "thumbnails/TIVI.png", file: "datanoithat/TIVI.skp" },
-  { name: "TV + Zona", category: "living", image: "thumbnails/tv+-zona.png", file: "datanoithat/tv+-zona.skp" },
+  { name: "TV + Zona", category: "living", image: "thumbnails/tv-zona.png", file: "datanoithat/tv-zona.skp" },
   { name: "Bộ tủ bếp", category: "kitchen", image: "thumbnails/BỘ TỦ BẾP.png", file: "datanoithat/BỘ TỦ BẾP.skp" },
   { name: "Bếp", category: "kitchen", image: "thumbnails/BẾP.png", file: "datanoithat/BẾP.skp" },
-  { name: "Bàn thờ", category: "living", image: "thumbnails/bàn+thờ.png", file: "datanoithat/bàn+thờ.skp" },
+  { name: "Bàn thờ", category: "living", image: "thumbnails/bàn-thờ.png", file: "datanoithat/bàn-thờ.skp" },
   { name: "Đèn chùm 1", category: "lighting", image: "thumbnails/Đèn Chùm 1.png", file: "datanoithat/Đèn Chùm 1.skp" },
   { name: "Đèn chùm 2", category: "lighting", image: "thumbnails/ĐÈN CHÙM 2.png", file: "datanoithat/ĐÈN CHÙM 2.skp" }
 ];
@@ -23,6 +23,10 @@ const categoryNames = {
 const grid = document.querySelector("#productGrid");
 const searchInput = document.querySelector("#searchInput");
 let activeFilter = "all";
+
+function encodePath(path) {
+  return path.split("/").map(encodeURIComponent).join("/");
+}
 
 function render() {
   const term = searchInput.value.trim().toLowerCase();
@@ -40,14 +44,14 @@ function render() {
   grid.innerHTML = filtered.map((product) => `
     <article class="card">
       <div class="card-image">
-        <img src="${encodeURI(product.image)}" alt="${product.name}" loading="lazy" />
+        <img src="${encodePath(product.image)}" alt="${product.name}" loading="lazy" />
       </div>
       <div class="card-body">
         <div>
           <p class="card-kicker">${categoryNames[product.category]}</p>
           <h2>${product.name}</h2>
         </div>
-        <a class="download" href="${encodeURI(product.file)}" download title="Tải ${product.name}">
+        <a class="download" href="${encodePath(product.file)}" download title="Tải ${product.name}">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
           </svg>
