@@ -34,7 +34,7 @@
 
       <section class="catalog" aria-label="Danh mục sản phẩm">
         <aside class="guide" aria-label="Hướng dẫn sử dụng">
-          <button class="guide-preview" id="guidePreviewBtn" type="button" aria-label="Phóng to ảnh hướng dẫn kéo thả file SKP vào SketchUp">
+          <div class="guide-preview">
             <img class="guide-image" src="huong-dan-keo-skp.png" alt="Minh họa kéo file SKP từ thư mục đã tải vào cửa sổ SketchUp" />
             <svg class="guide-overlay" viewBox="0 0 160 90" aria-hidden="true">
               <defs>
@@ -46,14 +46,7 @@
               <path d="M 79 47.5 Q 55 31 32 46.5" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.85" />
               <path d="M 79 47.5 Q 55 31 32 46.5" fill="none" stroke="#b08a58" stroke-width="1.6" stroke-dasharray="3 2" stroke-linecap="round" marker-end="url(#guideArrow)" />
             </svg>
-            <span class="guide-zoom-badge">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="11" cy="11" r="6.5"></circle>
-                <path d="M16 16l4 4M11 8v6M8 11h6"></path>
-              </svg>
-              Phóng to ảnh
-            </span>
-          </button>
+          </div>
 
           <div class="guide-text">
             <p class="guide-label">Cách thêm nội thất vào SketchUp</p>
@@ -77,7 +70,6 @@
                 <span><strong>Kéo thẳng file .skp</strong> từ thư mục thả vào cửa sổ SketchUp đang mở, rồi bấm chuột tại vị trí muốn đặt.</span>
               </li>
             </ol>
-            <p class="guide-note">Bấm vào ảnh bên cạnh để xem hướng dẫn kích thước lớn.</p>
           </div>
         </aside>
 
@@ -107,31 +99,6 @@
         <p>Chất liệu tinh tế · Thiết kế hiện đại · Dễ dàng tùy biến</p>
       </section>
     </main>
-
-    <div class="lightbox" id="guideLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
-      <div class="lightbox-backdrop" data-close-lightbox></div>
-      <div class="lightbox-dialog">
-        <div class="lightbox-head">
-          <p id="lightboxTitle">Hướng dẫn kéo file .skp vào cửa sổ SketchUp</p>
-          <button class="lightbox-close" type="button" data-close-lightbox aria-label="Đóng ảnh phóng to">&times;</button>
-        </div>
-        <div class="lightbox-body">
-          <div class="lightbox-figure">
-            <img src="huong-dan-keo-skp.png" alt="Ảnh phóng to hướng dẫn kéo file SKP từ thư mục datanoithat vào SketchUp" />
-            <svg class="guide-overlay" viewBox="0 0 160 90" aria-hidden="true">
-              <defs>
-                <marker id="guideArrowLightbox" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto">
-                  <path d="M0,0.8 L5,3 L0,5.2 Z" fill="#b08a58" />
-                </marker>
-              </defs>
-              <rect x="79" y="45.5" width="26" height="4.8" rx="1.2" fill="rgba(176, 138, 88, 0.25)" stroke="#b08a58" stroke-width="0.9" />
-              <path d="M 79 47.5 Q 55 31 32 46.5" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.85" />
-              <path d="M 79 47.5 Q 55 31 32 46.5" fill="none" stroke="#b08a58" stroke-width="1.6" stroke-dasharray="3 2" stroke-linecap="round" marker-end="url(#guideArrowLightbox)" />
-            </svg>
-          </div>
-        </div>
-      </div>
-    </div>
 
     <script src="script.js"></script>
   </body>

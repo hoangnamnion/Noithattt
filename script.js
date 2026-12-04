@@ -95,30 +95,3 @@ document.querySelectorAll(".filter").forEach((button) => {
 
 searchInput.addEventListener("input", render);
 render();
-
-const guidePreviewBtn = document.querySelector("#guidePreviewBtn");
-const guideLightbox = document.querySelector("#guideLightbox");
-
-if (guidePreviewBtn && guideLightbox) {
-  const openLightbox = () => {
-    guideLightbox.hidden = false;
-    document.body.style.overflow = "hidden";
-  };
-
-  const closeLightbox = () => {
-    guideLightbox.hidden = true;
-    document.body.style.overflow = "";
-  };
-
-  guidePreviewBtn.addEventListener("click", openLightbox);
-
-  guideLightbox.querySelectorAll("[data-close-lightbox]").forEach((element) => {
-    element.addEventListener("click", closeLightbox);
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !guideLightbox.hidden) {
-      closeLightbox();
-    }
-  });
-}
