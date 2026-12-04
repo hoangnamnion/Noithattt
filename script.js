@@ -10,14 +10,28 @@ const products = [
   { name: "Bếp", category: "kitchen", image: "thumbnails/BẾP.png", file: "datanoithat/BẾP.skp" },
   { name: "Bàn thờ", category: "living", image: "thumbnails/bàn-thờ.png", file: "datanoithat/bàn-thờ.skp" },
   { name: "Đèn chùm 1", category: "lighting", image: "thumbnails/Đèn Chùm 1.png", file: "datanoithat/Đèn Chùm 1.skp" },
-  { name: "Đèn chùm 2", category: "lighting", image: "thumbnails/ĐÈN CHÙM 2.png", file: "datanoithat/ĐÈN CHÙM 2.skp" }
+  { name: "Đèn chùm 2", category: "lighting", image: "thumbnails/ĐÈN CHÙM 2.png", file: "datanoithat/ĐÈN CHÙM 2.skp" },
+  { name: "Vệ sinh", category: "bathroom", file: "datanoithat/Vệ sinh.skp" },
+  { name: "Cửa cổng và tường", category: "architecture", file: "datanoithat/cửa cổng và tường.skp" },
+  { name: "Mái nhà", category: "architecture", file: "datanoithat/mái nhà.skp" },
+  { name: "Nội thất cửa", category: "architecture", file: "datanoithat/nội thất cửa.skp" },
+  { name: "Rèn cửa", category: "architecture", file: "datanoithat/rèn cửa.skp" },
+  { name: "Sọt rác", category: "utility", file: "datanoithat/sọt rác.skp" },
+  { name: "Tiểu cảnh", category: "landscape", file: "datanoithat/tiểu cảnh.skp" },
+  { name: "Xe máy", category: "vehicles", file: "datanoithat/xe máy.skp" },
+  { name: "Ô tô", category: "vehicles", file: "datanoithat/ô tô.skp" }
 ];
 
 const categoryNames = {
   bedroom: "Phòng ngủ",
   living: "Phòng khách",
   kitchen: "Nhà bếp",
-  lighting: "Chiếu sáng"
+  lighting: "Chiếu sáng",
+  bathroom: "Phòng tắm",
+  architecture: "Cửa & kiến trúc",
+  utility: "Tiện ích",
+  landscape: "Tiểu cảnh",
+  vehicles: "Phương tiện"
 };
 
 const grid = document.querySelector("#productGrid");
@@ -44,7 +58,16 @@ function render() {
   grid.innerHTML = filtered.map((product) => `
     <article class="card">
       <div class="card-image">
-        <img src="${encodePath(product.image)}" alt="${product.name}" loading="lazy" />
+        ${product.image
+          ? `<img src="${encodePath(product.image)}" alt="${product.name}" loading="lazy" />`
+          : `<div class="card-placeholder card-placeholder--${product.category}" role="img" aria-label="Bản xem trước mô hình ${product.name}">
+              <svg viewBox="0 0 80 80" aria-hidden="true">
+                <path d="M40 8 68 23v34L40 72 12 57V23L40 8Z" />
+                <path d="m12 23 28 16 28-16M40 39v33M26 15l28 16v16" />
+              </svg>
+              <span>Mô hình SketchUp</span>
+            </div>`
+        }
       </div>
       <div class="card-body">
         <div>
