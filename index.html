@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#191816" />
+    <title>Thư viện nội thất</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Trang chủ">
+        <span class="brand-mark">N</span>
+        <span>Nội thất<br /><strong>Studio</strong></span>
+      </a>
+      <nav class="nav" aria-label="Điều hướng">
+        <a class="active" href="#">Bộ sưu tập</a>
+        <a href="#about">Giới thiệu</a>
+      </nav>
+      <button class="menu-button" type="button" aria-label="Mở menu">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">BỘ SƯU TẬP 2026</p>
+        <h1><em>NỘI THẤT CỦA CAO VĂN NAM</em></h1>
+        <p class="hero-copy">Khám phá bộ mẫu nội thất được tuyển chọn, sẵn sàng tải về và sử dụng cho dự án của bạn.</p>
+      </section>
+
+      <section class="catalog" aria-label="Danh mục sản phẩm">
+        <aside class="guide" aria-label="Hướng dẫn sử dụng">
+          <button class="guide-preview" id="guidePreviewBtn" type="button" aria-label="Phóng to ảnh hướng dẫn kéo thả file SKP vào SketchUp">
+            <img class="guide-image" src="huong-dan-keo-skp.png" alt="Minh họa kéo file SKP từ thư mục đã tải vào cửa sổ SketchUp" />
+            <svg class="guide-overlay" viewBox="0 0 160 90" aria-hidden="true">
+              <defs>
+                <marker id="guideArrow" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto">
+                  <path d="M0,0.8 L5,3 L0,5.2 Z" fill="#b08a58" />
+                </marker>
+              </defs>
+              <rect x="79" y="45.5" width="26" height="4.8" rx="1.2" fill="rgba(176, 138, 88, 0.25)" stroke="#b08a58" stroke-width="0.9" />
+              <path d="M 79 47.5 Q 55 31 32 46.5" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.85" />
+              <path d="M 79 47.5 Q 55 31 32 46.5" fill="none" stroke="#b08a58" stroke-width="1.6" stroke-dasharray="3 2" stroke-linecap="round" marker-end="url(#guideArrow)" />
+            </svg>
+            <span class="guide-zoom-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5"></circle>
+                <path d="M16 16l4 4M11 8v6M8 11h6"></path>
+              </svg>
+              Phóng to ảnh
+            </span>
+          </button>
+
+          <div class="guide-text">
+            <p class="guide-label">Cách thêm nội thất vào SketchUp</p>
+            <ol class="guide-steps">
+              <li>
+                <span class="step-num">1</span>
+                <span>
+                  Bấm nút tải xuống
+                  <span class="guide-inline-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>
+                  </span>
+                  ở góc phải mẫu nội thất muốn dùng.
+                </span>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <span>Mở thư mục chứa file <strong>.skp</strong> vừa tải về (thường nằm trong <strong>Downloads / Tải xuống</strong>).</span>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <span><strong>Kéo thẳng file .skp</strong> từ thư mục thả vào cửa sổ SketchUp đang mở, rồi bấm chuột tại vị trí muốn đặt.</span>
+              </li>
+            </ol>
+            <p class="guide-note">Bấm vào ảnh bên cạnh để xem hướng dẫn kích thước lớn.</p>
+          </div>
+        </aside>
+
+        <div class="toolbar">
+          <div class="filters" role="tablist" aria-label="Lọc theo danh mục">
+            <button class="filter active" type="button" data-filter="all" role="tab">Tất cả <span>12</span></button>
+            <button class="filter" type="button" data-filter="living" role="tab">Phòng khách</button>
+            <button class="filter" type="button" data-filter="bedroom" role="tab">Phòng ngủ</button>
+            <button class="filter" type="button" data-filter="kitchen" role="tab">Nhà bếp</button>
+            <button class="filter" type="button" data-filter="lighting" role="tab">Chiếu sáng</button>
+          </div>
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4 4"></path></svg>
+            <input id="searchInput" type="search" placeholder="Tìm sản phẩm..." autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="grid" id="productGrid"></div>
+      </section>
+
+      <section class="about" id="about">
+        <p>Chất liệu tinh tế · Thiết kế hiện đại · Dễ dàng tùy biến</p>
+      </section>
+    </main>
+
+    <div class="lightbox" id="guideLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+      <div class="lightbox-backdrop" data-close-lightbox></div>
+      <div class="lightbox-dialog">
+        <div class="lightbox-head">
+          <p id="lightboxTitle">Hướng dẫn kéo file .skp vào cửa sổ SketchUp</p>
+          <button class="lightbox-close" type="button" data-close-lightbox aria-label="Đóng ảnh phóng to">&times;</button>
+        </div>
+        <div class="lightbox-body">
+          <div class="lightbox-figure">
+            <img src="huong-dan-keo-skp.png" alt="Ảnh phóng to hướng dẫn kéo file SKP từ thư mục datanoithat vào SketchUp" />
+            <svg class="guide-overlay" viewBox="0 0 160 90" aria-hidden="true">
+              <defs>
+                <marker id="guideArrowLightbox" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto">
+                  <path d="M0,0.8 L5,3 L0,5.2 Z" fill="#b08a58" />
+                </marker>
+              </defs>
+              <rect x="79" y="45.5" width="26" height="4.8" rx="1.2" fill="rgba(176, 138, 88, 0.25)" stroke="#b08a58" stroke-width="0.9" />
+              <path d="M 79 47.5 Q 55 31 32 46.5" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.85" />
+              <path d="M 79 47.5 Q 55 31 32 46.5" fill="none" stroke="#b08a58" stroke-width="1.6" stroke-dasharray="3 2" stroke-linecap="round" marker-end="url(#guideArrowLightbox)" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
